@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Generador Web Luhn</title>
+    <style>
+        body {
+            background: linear-gradient(135deg,#1e1e2f,#252547);
+            color: white;
+            font-family: Arial;
+            text-align: center;
+            padding-top: 60px;
+        }
+        input {
+            padding: 10px;
+            width: 300px;
+            border-radius: 8px;
+            border: none;
+            margin-top: 15px;
+        }
+        button {
+            padding: 12px 25px;
+            margin-top: 20px;
+            border-radius: 8px;
+            border: none;
+            background: #4CAF50;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        .error {
+            color: #ff6b6b;
+            margin-top: 20px;
+        }
+        .resultados {
+            margin-top: 40px;
+            width: 80%;
+            max-height: 300px;
+            overflow-y: scroll;
+            margin-left: auto;
+            margin-right: auto;
+            background: #111;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: left;
+            font-family: monospace;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Generador Inteligente Luhn</h1>
+
+<form method="POST">
+    <input type="text" name="prefijo" placeholder="Prefijo (11 o 12 dígitos)" required>
+    <br>
+    <button type="submit">Generar</button>
+</form>
+
+{% if error %}
+<p class="error">{{ error }}</p>
+{% endif %}
+
+{% if resultados %}
+<div class="resultados">
+    {% for num in resultados %}
+        {{ num }}<br>
+    {% endfor %}
+</div>
+{% endif %}
+
+</body>
+</html>
